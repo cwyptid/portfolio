@@ -54,8 +54,8 @@
           </p>
           <h1>How A Game About Slugs got made</h1>
           <p class="lede">
-            A detailed breakdown of the creative process and steps it took to
-            bring this project to life.
+            A breakdown of my creative process and the steps it took to bring
+            this project to life.
           </p>
         </div>
         <div class="hero-art">
@@ -68,7 +68,16 @@
 
       <div class="with-toc">
         <nav class="toc" aria-label="On this page">
-          <ol>
+          <button
+            type="button"
+            class="toc-toggle"
+            aria-expanded="false"
+            aria-controls="toc-list"
+          >
+            On this page
+            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+          </button>
+          <ol id="toc-list">
             <li><a href="#concept">Concept</a></li>
             <li><a href="#tony">Redesigning Slime Tony</a></li>
             <li><a href="#pixel">Learning pixel art</a></li>
@@ -86,13 +95,14 @@
           <section class="proc-section" id="concept">
             <h2>Concept</h2>
             <p>
-              A Game About Slugs is the sequel to my first game, A Game About
-              Snails.
+              <em>A Game About Slugs</em> is the sequel to my first game,
+              <em>A Game About Snails</em>.
             </p>
             <p>Both games follow Slime Tony, a snail who used to be a slug.</p>
             <p>
-              I went through major disruptions in my life and felt the need to
-              revisit Tony and his universe to process my feelings.
+              The first game was made as a final project for one of my college
+              classes. Major life disruptions prompted me to revisit Tony and
+              his universe to process my feelings.
             </p>
             <p>
               It took a lot to discover what that story was. It feels like it's
@@ -111,7 +121,7 @@
             </p>
             <p>
               He had a brief redesign in 2023, then came his appearance in
-              Slugs, without his shell.
+              <em>A Game About Slugs</em>, without his shell.
             </p>
             <div class="figs figs--2">
               <figure>
@@ -122,7 +132,7 @@
                     alt="Rough MS Paint sketch of Slime Tony in his shell, drawn with a mouse"
                   />
                 </div>
-                <figcaption><b>2022.</b> First sketch, in MS Paint</figcaption>
+                <figcaption><b>2022.</b> First sketch</figcaption>
               </figure>
               <figure>
                 <div class="stage stage--clear">
@@ -149,7 +159,9 @@
                     alt="Slime Tony's portrait in A Game About Slugs, smiling, no shell"
                   />
                 </div>
-                <figcaption><b>2026.</b> A Game About Slugs</figcaption>
+                <figcaption>
+                  <b>2026.</b> <em>A Game About Slugs</em>
+                </figcaption>
               </figure>
             </div>
 
@@ -264,7 +276,8 @@
             </div>
             <p>
               His appearance this time around was a loaded task. I went through
-              a few sketches before landing on his final look for Slugs.
+              a few sketches before landing on his final look for
+              <em>Slugs</em>.
             </p>
             <div class="figs figs--3 steps">
               <figure>
@@ -295,7 +308,7 @@
                     alt="Third sketch: longer hair, round glasses, waving, close to his final look"
                   />
                 </div>
-                <figcaption>Third pass</figcaption>
+                <figcaption>Final</figcaption>
               </figure>
             </div>
           </section>
@@ -305,9 +318,9 @@
           <section class="proc-section" id="pixel">
             <h2>Learning pixel art</h2>
             <p>
-              Snails consisted largely of borrowed assets. For this project, I
-              wanted to make my own UI assets, which required me to pick up
-              pixel art using Aseprite.
+              <em>A Game About Snails</em> consisted largely of borrowed assets.
+              For this project, I wanted to make my own UI assets, which
+              required me to pick up pixel art using Aseprite.
             </p>
             <p>
               It shows the most in the interface through the name select, text
@@ -555,7 +568,7 @@
                 <div class="stage stage--clear">
                   <img
                     src="./images/process/shell-rain.webp"
-                    alt="The shell in muted rain colours"
+                    alt="The shell in muted rain colors"
                   />
                 </div>
                 <figcaption><b>Rain</b></figcaption>
@@ -575,7 +588,7 @@
                     muted
                     loop
                     playsinline
-                    aria-label="Timelapse of the watered seedling sprite being drawn, from line art to colour"
+                    aria-label="Timelapse of the watered seedling sprite being drawn, from line art to color"
                   ></video>
                 </div>
                 <figcaption><b>Timelapse.</b> The watered seedling</figcaption>
@@ -594,7 +607,7 @@
                     alt="Procreate mock-up of the first garden screen with animated plants and Tony winking"
                   />
                 </div>
-                <figcaption><b>The working demo</b></figcaption>
+                <figcaption><b>Working demo</b></figcaption>
               </figure>
             </div>
           </section>
@@ -604,9 +617,8 @@
           <section class="proc-section" id="animation">
             <h2>Animation</h2>
             <p>
-              p5 doesn't give you much control over sprite animation, and it
-              doesn't give you a fluid frame rate. My sprites are short loops at
-              a fixed speed.
+              p5 doesn't give you much control over sprite animation or a fluid
+              frame rate. My sprites are short loops at a fixed speed.
             </p>
             <p>
               So when Tony jumps at the start of the game, that isn't one
@@ -804,19 +816,19 @@
                 <div class="frame">
                   <img
                     src="./images/process/cut-rainfall-v2.webp"
-                    alt="Grey block-in with a fence added"
+                    alt="gray block-in with a fence added"
                   />
                 </div>
-                <figcaption>Grey block-in</figcaption>
+                <figcaption>gray block-in</figcaption>
               </figure>
               <figure>
                 <div class="frame">
                   <img
                     src="./images/process/cut-rainfall-v3.webp"
-                    alt="Purple sky painted behind the grey figure"
+                    alt="Purple sky painted behind the gray figure"
                   />
                 </div>
-                <figcaption>Colour, part way</figcaption>
+                <figcaption>Color, part way</figcaption>
               </figure>
               <figure>
                 <div class="frame">
@@ -835,15 +847,16 @@
           <section class="proc-section" id="agency">
             <h2>Player agency</h2>
             <p>
-              Slugs builds off the structure of
-              <a href="./snails-process">Snails</a>, but I wanted the player to
-              have a lot more say this time.
+              <em>A Game About Slugs</em> builds off the structure of
+              <a href="./snails"><em>A Game About Snails</em></a
+              >, but I wanted the player to have a lot more say this time.
             </p>
 
             <h3>A Game About Snails</h3>
             <p>
-              Something that had always bugged me about Snails is that it felt
-              like more of a talking simulator than a narrative experience.
+              Something that had always bugged me about <em>Snails</em> is that
+              it felt like more of a talking simulator than a narrative
+              experience.
             </p>
             <p>
               Outside of typing your own name, all you could do was pick between
@@ -856,7 +869,7 @@
               subject matter.
             </p>
             <figure class="chart">
-              <ol class="flow flow--wide">
+              <ol class="flow">
                 <li>
                   <img
                     src="./images/process/snails-talking_normal.webp"
@@ -895,9 +908,9 @@
 
             <h3>A Game About Slugs</h3>
             <p>
-              For Slugs, I wanted players to have a real sense of agency in how
-              they play the game. That's why you can go wherever and water
-              whatever you'd like first.
+              For <em>Slugs</em>, I wanted players to have a real sense of
+              agency in how they play the game. That's why you can go wherever
+              and water whatever you'd like first.
             </p>
             <p>
               When watering a plant, the player gets presented with very
@@ -905,7 +918,7 @@
               off into unique conversation paths.
             </p>
             <figure class="chart">
-              <ol class="flow flow--rows">
+              <ol class="flow flow--slugs">
                 <li>
                   <img
                     class="flow-tony"
@@ -959,38 +972,41 @@
                     </li>
                   </ul>
                 </li>
-                <li class="flow-break" aria-hidden="true"></li>
-                <li class="flow-arrow" aria-hidden="true">→</li>
-                <li>
-                  <img
-                    class="flow-shell"
-                    src="./images/process/shell-ready.webp"
-                    alt=""
-                  />
-                  The shell
-                </li>
-                <li class="flow-arrow" aria-hidden="true">→</li>
-                <li>
-                  <img
-                    class="flow-thumb"
-                    src="./images/process/cut-kneeling-v4.webp"
-                    alt=""
-                  />
-                  Cutscenes
-                </li>
-                <li class="flow-arrow" aria-hidden="true">→</li>
-                <li>
-                  <img
-                    class="flow-rain"
-                    src="./images/process/tony_warm_rain-1.png"
-                    alt=""
-                  />
-                  Rain
-                </li>
-                <li class="flow-arrow" aria-hidden="true">→</li>
-                <li class="flow-pair">
-                  <span>Stay in garden</span>
-                  <span>Return to title</span>
+                <li class="flow-arrow flow-down" aria-hidden="true">→</li>
+                <li class="flow-end">
+                  <ol class="flow">
+                    <li>
+                      <img
+                        class="flow-shell"
+                        src="./images/process/shell-ready.webp"
+                        alt=""
+                      />
+                      The shell
+                    </li>
+                    <li class="flow-arrow" aria-hidden="true">→</li>
+                    <li>
+                      <img
+                        class="flow-thumb"
+                        src="./images/process/cut-kneeling-v4.webp"
+                        alt=""
+                      />
+                      Cutscenes
+                    </li>
+                    <li class="flow-arrow" aria-hidden="true">→</li>
+                    <li>
+                      <img
+                        class="flow-rain"
+                        src="./images/process/tony_warm_rain-1.png"
+                        alt=""
+                      />
+                      Rain
+                    </li>
+                    <li class="flow-arrow" aria-hidden="true">→</li>
+                    <li class="flow-pair">
+                      <span>Stay in garden</span>
+                      <span>Return to title</span>
+                    </li>
+                  </ol>
                 </li>
               </ol>
             </figure>
@@ -1005,7 +1021,86 @@
 
           <section class="proc-section" id="meaning">
             <h2>What it means to me</h2>
-            <p>Start writing here.</p>
+            <p>
+              <em>A Game About Slugs</em> is about coming back to yourself after
+              other people took over your story.
+            </p>
+            <h3>Writing a character that gets to come back</h3>
+            <p>
+              In <em>A Game About Snails</em>, Tony explains how he picked his
+              shell and made it his.
+            </p>
+            <p>
+              By the time we meet Tony again in <em>Slugs</em>, he's taken it
+              off. Others told him there was a right and a wrong way to carry
+              his shell, which caused it to feel heavy and less like his.
+            </p>
+            <p>
+              In <em>Snails</em>, Tony's worst fear was looking at himself and
+              seeing "a slug with a snail shell." He'd done the work. He never
+              wanted to be seen as anything less.
+            </p>
+            <p>
+              While opening up to the player he reveals someone he trusted told
+              him directly: he's not a snail, just a slug in a shell. He then
+              took it off, ran from himself, and he tried really hard to be what
+              everyone expected.
+            </p>
+            <p>
+              When Tony came back to where he left his shell, he realized it
+              wasn't a hollow and empty thing he hid in, but something beautiful
+              that was bursting with life. Birds were nesting in it, and flowers
+              were sprouting through the cracks. Other things were using his
+              shell to live, and he wanted to do the same.
+            </p>
+            <p>
+              While he sat with it, it started to rain. Plants don't get to
+              choose their weather. They take whatever falls on them and grow
+              into something new. That's what his shell had been doing the whole
+              time he was gone, and Tony wanted to learn how to do the same with
+              everything that had happened to him.
+            </p>
+            <p>
+              But he couldn't face his desire directly, so he planted a garden
+              around it.
+            </p>
+            <p>
+              Each plant represents a part of his life he learned to look after:
+              finding a peaceful place, leaning on others, relinquishing
+              control, letting things be temporary, being uncertain, and having
+              things that are just there to make him happy.
+            </p>
+            <p>
+              He tends every corner except the shell. By the time he meets the
+              player again, he's back on his feet, but something still feels
+              wrong.
+            </p>
+            <h3>Are you forgetting something important?</h3>
+            <p>
+              Tony has an authorship wound. Deep down he wants his shell back,
+              but he doesn't feel like he's allowed to want it, since he's been
+              conditioned to feel so ashamed.
+            </p>
+            <p>
+              When he reconnects with the player from the first game who knew
+              him with his shell, and remembers how happy he was, that gives him
+              the push he needs to take back control of his identity. When he's
+              finally able to be honest with himself, it starts to rain again.
+            </p>
+            <p>
+              That part comes straight from my life. I was isolated for a long
+              time, and I'd been made to feel so ashamed that I basically forced
+              myself to forget who I used to be. Reaching out to friends who
+              knew me is what brought me back.
+            </p>
+            <p>
+              Being around them reminded me that I was never a hollow shell or a
+              hollow lie. He was full of life. I had a life, I had friends, and
+              I was happy. I just didn't know if I was allowed to come back.
+            </p>
+            <p>
+              It's your story. You wrote it. You're always allowed to come back.
+            </p>
           </section>
 
           <hr class="squiggle-divider" aria-hidden="true" />
@@ -1017,7 +1112,6 @@
               <li class="tag">Aseprite</li>
               <li class="tag">Audacity</li>
               <li class="tag">P5.js</li>
-              <li class="tag">BoldPixels</li>
             </ul>
             <p>
               BoldPixels is a typeface by
@@ -1026,7 +1120,7 @@
                 target="_blank"
                 rel="noopener noreferrer"
                 >@YukiPixels</a
-              >.
+              >. All other assets were made by me.
             </p>
           </section>
         </div>

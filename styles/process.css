@@ -3,6 +3,7 @@
   margin-inline: auto;
   padding-inline: var(--gutter);
   padding-block: 1.5rem var(--space-section);
+  overflow-x: clip;
 }
 
 .process h1 {
@@ -109,26 +110,67 @@
 
 /* Contents */
 .toc {
-  padding-block: 1.25rem;
-  border-top: thin solid var(--border-color);
+  position: sticky;
+  top: 0.75rem;
+  z-index: 10;
+  margin-bottom: 2rem;
+}
+
+.toc-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-card);
+  background: var(--bg-primary);
+  box-shadow: 0.2em 0.15em 0 0 var(--accent-primary);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: var(--transition-theme-color);
+}
+
+.toc-toggle i {
+  color: var(--accent-primary);
+  transition: rotate 0.25s ease;
+}
+
+.toc-toggle[aria-expanded="true"] i {
+  rotate: 180deg;
+}
+
+.toc-toggle:focus-visible {
+  outline: 2px dotted var(--accent-primary);
+  outline-offset: 5px;
 }
 
 .toc ol {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  right: 0;
+  max-height: calc(100dvh - 6rem);
+  overflow-y: auto;
   list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.15rem 1.1rem;
   margin: 0;
-  padding: 0;
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-card);
+  background: var(--bg-primary);
+  box-shadow: 0 16px 28px var(--card-shadow);
 }
 
-.toc li {
-  font-size: 0.92rem;
+.toc-toggle[aria-expanded="false"] + ol {
+  display: none;
 }
 
 .toc a {
   display: block;
-  padding: 0.3rem 0;
+  padding: 0.55rem 0;
   font-family: var(--font-display);
   font-weight: 600;
   color: var(--text-primary);
@@ -156,7 +198,7 @@
 .proc-section {
   padding-block: clamp(2.5rem, 2rem + 3vw, 4.5rem);
   border-top: thin solid var(--border-color);
-  scroll-margin-top: 1rem;
+  scroll-margin-top: 4rem;
 }
 
 .part-head {
@@ -774,12 +816,36 @@
   .with-toc .toc {
     position: sticky;
     top: 1.5rem;
+    margin: 0;
     border-top: none;
     padding-block: clamp(2.5rem, 2rem + 3vw, 4.5rem) 0;
   }
 
+  .toc-toggle {
+    display: none;
+  }
+
   .with-toc .toc ol {
+    position: static;
     display: block;
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+    border: none;
+    background: none;
+    box-shadow: none;
+  }
+
+  .with-toc .toc li {
+    font-size: 0.92rem;
+  }
+
+  .with-toc .toc a {
+    padding: 0.3rem 0;
+  }
+
+  .with-toc .proc-section {
+    scroll-margin-top: 1rem;
   }
 
   .with-toc .proc-section:first-child {
@@ -973,25 +1039,23 @@
 
 /* Player agency charts */
 .process .chart {
-  margin: 1.5rem 0 2rem;
-}
-
-.chart .game-tag {
-  margin: 0;
+  container: chart / inline-size;
+  margin: 1.75rem 0 2rem;
 }
 
 .flow {
+  --gap: 0.5rem;
   list-style: none;
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
-  gap: 1rem 0.9rem;
-  margin: 1rem 0 0;
+  gap: var(--gap);
+  margin: 0;
   padding: 0;
 }
 
-.flow > li {
-  font-size: 0.9rem;
+.flow li {
+  font-size: 0.95rem;
   line-height: 1.3;
   text-align: center;
   color: var(--text-primary);
@@ -999,64 +1063,150 @@
 
 .flow img {
   width: auto;
-  height: 6.5rem;
-  margin: 0 auto 0.3rem;
+  height: 7rem;
+  margin: 0 auto 0.35rem;
+  object-fit: contain;
+}
+
+.flow .flow-tony {
+  height: 9rem;
+}
+
+.flow .flow-shell {
+  height: 6rem;
+}
+
+.flow .flow-thumb {
+  height: 5.5rem;
+  border-radius: 8px;
 }
 
 .flow .flow-arrow {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 1.3rem;
+  font-size: 1.6rem;
+  line-height: 1;
   color: var(--accent-primary);
+  rotate: 90deg;
 }
 
 .flow-pair {
   display: grid;
-  gap: 0.4rem;
-  justify-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-display);
+  font-weight: 600;
 }
 
 .flow-group {
-  padding: 0.6rem 0.9rem 0.8rem;
+  align-self: stretch;
+  padding: 0.9rem 1rem 1.1rem;
   border-radius: 8px;
   background: color-mix(in srgb, var(--accent-primary) 9%, transparent);
 }
 
 .flow-plots {
+  --plot: 3.5rem;
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(3, 4.75rem);
-  gap: 0.6rem 0.5rem;
-  margin: 0.4rem 0 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem 0.5rem;
+  margin: 0.6rem 0 0;
   padding: 0;
 }
 
-.flow-plots li {
-  font-size: 0.8rem;
-  line-height: 1.2;
+.flow .flow-plots li {
+  font-size: 0.85rem;
 }
 
-.flow-plots img,
-.flow-empty {
+.flow .flow-plots img {
   width: 100%;
-  height: 3.25rem;
-  margin-bottom: 0.2rem;
-  object-fit: contain;
+  height: var(--plot);
+  margin-bottom: 0.3rem;
 }
 
 .flow-empty {
   display: block;
+  width: min(100%, calc(var(--plot) * 1.3));
+  height: var(--plot);
+  margin: 0 auto 0.3rem;
   border: 2px dashed var(--accent-primary);
   border-radius: 5px;
 }
 
-.flow .flow-thumb {
-  height: 4.5rem;
-  border-radius: 8px;
+@container chart (min-width: 40rem) {
+  .flow {
+    --gap: clamp(0.6rem, 2.2cqi, 1.5rem);
+    flex-direction: row;
+    justify-content: center;
+  }
+
+  .flow img {
+    height: clamp(6rem, 17cqi, 10rem);
+  }
+
+  .flow .flow-arrow {
+    rotate: none;
+  }
+
+  .flow .flow-arrow,
+  .flow-pair {
+    margin-bottom: 1.6rem;
+  }
+
+  .flow--slugs {
+    --h: clamp(5.5rem, 14cqi, 8.5rem);
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr);
+    justify-items: start;
+    row-gap: 0.5rem;
+  }
+
+  .flow--slugs .flow-tony {
+    height: calc(var(--h) * 1.5);
+  }
+
+  .flow--slugs .flow-shell {
+    width: var(--h);
+    height: auto;
+  }
+
+  .flow--slugs .flow-thumb {
+    height: calc(var(--h) * 0.6);
+  }
+
+  .flow--slugs .flow-rain {
+    height: var(--h);
+  }
+
+  .flow--slugs > .flow-group {
+    align-self: center;
+    justify-self: stretch;
+  }
+
+  .flow--slugs > .flow-down,
+  .flow--slugs > .flow-end {
+    grid-column: 3;
+  }
+
+  .flow .flow-down {
+    width: var(--h);
+    margin: 0;
+    rotate: 90deg;
+  }
+
+  .flow-end .flow {
+    justify-content: flex-start;
+  }
+
+  .flow-plots {
+    --plot: calc(var(--h) * 0.6);
+  }
 }
 
-.chart-note {
-  margin-top: 0.75rem;
+@container chart (min-width: 47.5rem) {
+  .flow-plots {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
 }
 
 /* === 1000px+ === */
@@ -1174,78 +1324,6 @@
   color: var(--highlight-text);
 }
 
-/* Player agency charts, larger and without pills */
-.process .flow {
-  gap: 1.5rem 1.25rem;
-}
-
-.process .flow > li {
-  font-size: 1.05rem;
-}
-
-.process .flow img {
-  height: 9.5rem;
-  margin-bottom: 0.4rem;
-}
-
-.process .flow .flow-arrow {
-  font-size: 1.7rem;
-}
-
-.process .flow-pair {
-  gap: 0.6rem;
-}
-
-.flow-choice {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.05rem;
-  color: var(--text-primary);
-}
-
-.process .flow-group {
-  padding: 0.9rem 1.1rem 1.1rem;
-}
-
-.process .flow-group .tag {
-  font-size: 1.4rem;
-}
-
-.process .flow-plots {
-  grid-template-columns: repeat(3, 6.25rem);
-  gap: 1rem 0.75rem;
-  margin-top: 0.6rem;
-}
-
-.process .flow-plots li {
-  font-size: 0.95rem;
-}
-
-.process .flow-plots img,
-.process .flow-empty {
-  height: 4.75rem;
-  margin-bottom: 0.3rem;
-}
-
-.process .flow .flow-thumb {
-  height: 6rem;
-}
-
-/* Slugs chart: the six plots get a row to themselves, then the rest */
-.process .flow--rows .flow-group {
-  flex: 1 1 0;
-  min-width: 0;
-}
-
-.process .flow--rows .flow-plots {
-  grid-template-columns: repeat(auto-fit, minmax(5.25rem, 1fr));
-}
-
-.flow-break {
-  flex-basis: 100%;
-  height: 0;
-}
-
 /* Same as .tag-list on the About page */
 .tag-list {
   display: flex;
@@ -1298,139 +1376,6 @@
   color: var(--text-secondary);
 }
 
-/* Player agency charts scale with the column so they fill it */
-.process .chart {
-  container: chart / inline-size;
-}
-
-.process .flow {
-  justify-content: space-between;
-  gap: 2.5cqi 1.2cqi;
-}
-
-.process .flow > li {
-  font-size: 2.3cqi;
-  line-height: 1.25;
-}
-
-.process .flow img {
-  height: 20cqi;
-  margin-bottom: 0.8cqi;
-}
-
-.process .flow--wide img {
-  height: 22cqi;
-}
-
-.process .flow .flow-arrow {
-  font-size: 3.2cqi;
-}
-
-.process .flow-pair {
-  gap: 1.2cqi;
-}
-
-.process .flow .flow-tony {
-  height: 26cqi;
-}
-
-.process .flow .flow-shell {
-  height: 16cqi;
-}
-
-.process .flow .flow-thumb {
-  height: 11.5cqi;
-}
-
-.process .flow .flow-rain {
-  height: 19cqi;
-}
-
-.process .flow-group {
-  padding: 2cqi 2cqi 2.5cqi;
-}
-
-.process .flow-group .tag {
-  font-size: 3cqi;
-}
-
-.process .flow--rows .flow-plots {
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2.5cqi 1.5cqi;
-  margin-top: 1.5cqi;
-}
-
-.process .flow-plots li {
-  font-size: 2cqi;
-}
-
-.process .flow-plots img,
-.process .flow-empty {
-  height: 12cqi;
-  margin-bottom: 0.6cqi;
-}
-
-/* Narrow columns: fixed sizes, and the chart wraps */
-@container chart (max-width: 620px) {
-  .process .flow {
-    justify-content: flex-start;
-    gap: 1.25rem 0.75rem;
-  }
-
-  .process .flow > li {
-    font-size: 1.05rem;
-  }
-
-  .process .flow img,
-  .process .flow--wide img {
-    height: 8.5rem;
-    margin-bottom: 0.4rem;
-  }
-
-  .process .flow .flow-arrow {
-    font-size: 1.6rem;
-  }
-
-  .process .flow .flow-tony {
-    height: 10rem;
-  }
-
-  .process .flow .flow-shell {
-    height: 8rem;
-  }
-
-  .process .flow .flow-thumb {
-    height: 6rem;
-  }
-
-  .process .flow .flow-rain {
-    height: 9rem;
-  }
-
-  .process .flow-group {
-    padding: 0.9rem 1rem 1.1rem;
-  }
-
-  .process .flow-group .tag {
-    font-size: 1.4rem;
-  }
-
-  .process .flow--rows .flow-plots {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1rem 0.75rem;
-    margin-top: 0.6rem;
-  }
-
-  .process .flow-plots li {
-    font-size: 0.95rem;
-  }
-
-  .process .flow-plots img,
-  .process .flow-empty {
-    height: 4.75rem;
-  }
-}
-
 /* Transparent art fills its box */
 .process .stage--clear {
   padding: 0;
@@ -1440,103 +1385,6 @@
 .placeholder--3x4 {
   aspect-ratio: 3 / 4;
   min-height: 0;
-}
-
-/* Player agency charts: caption-sized labels, bigger art */
-.process .flow > li {
-  font-size: 0.95rem;
-  line-height: 1.3;
-}
-
-.process .flow img {
-  height: 22cqi;
-  margin-bottom: 0.5cqi;
-}
-
-.process .flow--wide img {
-  height: 26cqi;
-}
-
-.process .flow .flow-arrow {
-  font-size: 2.6cqi;
-}
-
-.process .flow .flow-tony {
-  height: 30cqi;
-}
-
-.process .flow .flow-shell {
-  height: 22cqi;
-}
-
-.process .flow .flow-thumb {
-  height: 12.5cqi;
-}
-
-.process .flow .flow-rain {
-  height: 23cqi;
-}
-
-.process .flow-group .tag {
-  font-size: 1.2rem;
-}
-
-.process .flow-plots li {
-  font-size: 0.95rem;
-}
-
-.process .flow-plots img,
-.process .flow-empty {
-  height: 14cqi;
-}
-
-/* Narrow columns: fixed sizes, and the chart wraps */
-@container chart (max-width: 700px) {
-  .process .flow {
-    justify-content: flex-start;
-    gap: 1.25rem 0.75rem;
-  }
-
-  .process .flow img,
-  .process .flow--wide img {
-    height: 9.5rem;
-    margin-bottom: 0.4rem;
-  }
-
-  .process .flow .flow-arrow {
-    font-size: 1.5rem;
-  }
-
-  .process .flow .flow-tony {
-    height: 11rem;
-  }
-
-  .process .flow .flow-shell {
-    height: 9rem;
-  }
-
-  .process .flow .flow-thumb {
-    height: 6.5rem;
-  }
-
-  .process .flow .flow-rain {
-    height: 10rem;
-  }
-
-  .process .flow-group {
-    padding: 0.9rem 1rem 1.1rem;
-  }
-
-  .process .flow--rows .flow-plots {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1rem 0.75rem;
-    margin-top: 0.6rem;
-  }
-
-  .process .flow-plots img,
-  .process .flow-empty {
-    height: 5.5rem;
-  }
 }
 
 /* Code sits on the same faint panel as the pixel art */

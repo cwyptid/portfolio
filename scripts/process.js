@@ -129,4 +129,30 @@
     show();
     next();
   });
+
+  const tocToggle = document.querySelector(".toc-toggle");
+  if (tocToggle) {
+    const toc = tocToggle.closest(".toc");
+    const setOpen = (open) => {
+      tocToggle.setAttribute("aria-expanded", String(open));
+    };
+
+    tocToggle.addEventListener("click", () => {
+      setOpen(tocToggle.getAttribute("aria-expanded") !== "true");
+    });
+
+    toc.addEventListener("click", (event) => {
+      if (event.target.closest("a")) setOpen(false);
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!toc.contains(event.target)) setOpen(false);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+      if (toc.contains(document.activeElement)) tocToggle.focus();
+      setOpen(false);
+    });
+  }
 })();
