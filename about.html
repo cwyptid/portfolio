@@ -67,9 +67,18 @@
         <aside class="bio-img">
           <img
             class="me-illustration"
-            src="./images/me.gif"
+            src="./images/me-still.webp"
+            data-animated="./images/me.webp"
             alt="Illustrated ID-card style self-portrait"
           />
+          <button
+            type="button"
+            class="bulb-toggle motion-btn"
+            data-motion-toggle
+          >
+            <i class="fa-solid fa-pause" aria-hidden="true"></i>
+            <span>Pause animations</span>
+          </button>
         </aside>
         <div class="bio-text">
           <h2>Who I am</h2>
@@ -96,16 +105,26 @@
         <aside class="bio-img">
           <img
             class="me-illustration me-illustration--ksu theme-light-only"
-            src="./images/me-ksu.gif"
+            src="./images/me-ksu-still.webp"
+            data-animated="./images/me-ksu.webp"
             loading="lazy"
             alt="Illustrated self-portrait under hand-lettered text reading 'KSU' and 'Web Team'"
           />
           <img
             class="me-illustration me-illustration--ksu theme-dark-only"
-            src="./images/me-ksu--dark.gif"
+            src="./images/me-ksu--dark-still.webp"
+            data-animated="./images/me-ksu--dark.webp"
             loading="lazy"
             alt="Illustrated self-portrait under hand-lettered text reading 'KSU' and 'Web Team'"
           />
+          <button
+            type="button"
+            class="bulb-toggle motion-btn"
+            data-motion-toggle
+          >
+            <i class="fa-solid fa-pause" aria-hidden="true"></i>
+            <span>Pause animations</span>
+          </button>
         </aside>
         <div class="bio-text">
           <h2>The Kent State of things</h2>
@@ -129,5 +148,6 @@
       </section>
     </main>
     <script src="./scripts/theme-toggle.js"></script>
+    <script src="./scripts/motion.js"></script>
   </body>
 </html>

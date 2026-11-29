@@ -411,6 +411,13 @@ hr {
   }
 }
 
+.motion-btn {
+  position: relative;
+  display: flex;
+  width: fit-content;
+  margin: 0.75rem 0 0 auto;
+}
+
 @media (max-width: 720px) {
   .site-nav a:not(:first-child):not(:last-child) {
     display: none;

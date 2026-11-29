@@ -1,9 +1,4 @@
 (function () {
-  const reduceMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)",
-  ).matches;
-  const storedMotion = localStorage.getItem("motion");
-  let motionPaused = storedMotion ? storedMotion === "paused" : reduceMotion;
   const players = [];
 
   const preloads = new Map();
@@ -148,28 +143,15 @@
     });
   });
 
-  const motionToggle = document.querySelector(".motion-toggle");
-
-  function applyMotion() {
-    players.forEach((setPaused) => setPaused(motionPaused));
-    if (!motionToggle) return;
-    const label = motionPaused ? "Play animations" : "Pause animations";
-    const icon = motionToggle.querySelector("i");
-    icon.classList.toggle("fa-pause", !motionPaused);
-    icon.classList.toggle("fa-play", motionPaused);
-    motionToggle.querySelector("span").textContent = label;
-    motionToggle.title = label;
+  function applyMotion(paused) {
+    players.forEach((setPaused) => setPaused(paused));
   }
 
-  if (motionToggle) {
-    motionToggle.addEventListener("click", () => {
-      motionPaused = !motionPaused;
-      localStorage.setItem("motion", motionPaused ? "paused" : "playing");
-      applyMotion();
-    });
-  }
+  document.addEventListener("motionchange", (event) => {
+    applyMotion(event.detail.paused);
+  });
 
-  applyMotion();
+  applyMotion(document.documentElement.dataset.motion === "paused");
 
   const tocToggle = document.querySelector(".toc-toggle");
   if (tocToggle) {

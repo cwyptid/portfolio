@@ -71,6 +71,10 @@ h2 {
   aspect-ratio: 931 / 1068;
 }
 
+.bio-img .motion-btn {
+  margin-inline: auto;
+}
+
 .bio-text {
   width: 100%;
 }

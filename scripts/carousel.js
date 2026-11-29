@@ -1,7 +1,12 @@
 const wrap = (i, l) => ((i % l) + l) % l;
+const sourceFor = (image) =>
+  image.still && document.documentElement.dataset.motion === "paused"
+    ? image.still
+    : image.src;
 const IMAGES = [
   {
     src: "./images/illustrations/sal.gif",
+    still: "./images/illustrations/sal-still.webp",
     alt: "Sal Fisher from Sally Face; looping gif illustration",
   },
   {
@@ -10,10 +15,12 @@ const IMAGES = [
   },
   {
     src: "./images/illustrations/mushguy.gif",
+    still: "./images/illustrations/mushguy-still.webp",
     alt: "A cute mushroom guy who lifts his head to reveal an uglier mushroom guy underneath; looping illustration",
   },
   {
     src: "./images/illustrations/friend.gif",
+    still: "./images/illustrations/friend-still.webp",
     alt: "Black blood oozing out to reveal a yellow-eyed creature with a white grin; looping illustration",
   },
   {
@@ -22,11 +29,13 @@ const IMAGES = [
   },
   {
     src: "./images/illustrations/prince.gif",
+    still: "./images/illustrations/prince-still.webp",
     alt: "Ralsei from Deltarune; looping gif illustration",
     natural: true,
   },
   {
     src: "./images/illustrations/pupy.gif",
+    still: "./images/illustrations/pupy-still.webp",
     alt: "Weird puppy from space with several legs; looping gif illustration",
     natural: true,
   },
@@ -44,6 +53,7 @@ class Carousel {
   #root;
   #track;
   #buttons = [];
+  #thumbnails = [];
   #images = [];
   #indexMap = new WeakMap();
   #prev;
@@ -86,14 +96,14 @@ class Carousel {
       btn.type = "button";
       btn.className = "scroll-btn carousel-button scroll-button";
       btn.setAttribute("aria-pressed", "false");
-      btn.append(
-        Object.assign(new Image(), {
-          src: image.src,
-          alt: image.alt,
-          loading: "lazy",
-          className: "thumbnail",
-        }),
-      );
+      const thumbnail = Object.assign(new Image(), {
+        loading: "lazy",
+        src: sourceFor(image),
+        alt: image.alt,
+        className: "thumbnail",
+      });
+      this.#thumbnails.push(thumbnail);
+      btn.append(thumbnail);
 
       li.append(btn);
       frag.append(li);
@@ -119,14 +129,21 @@ class Carousel {
   }
 
   #updateDisplayImage(image) {
-    this.#displayImg.src = image.src;
+    this.#displayImg.src = sourceFor(image);
     this.#displayImg.alt = image.alt;
     this.#displayImg.classList.toggle("is-natural", !!image.natural);
 
     const next =
       this.#images[wrap(this.#currentIndex + 1, this.#images.length)];
-    if (next) new Image().src = next.src;
+    if (next) new Image().src = sourceFor(next);
   }
+
+  #updateMotion = () => {
+    this.#thumbnails.forEach((thumbnail, i) => {
+      thumbnail.src = sourceFor(this.#images[i]);
+    });
+    this.#displayImg.src = sourceFor(this.#images[this.#currentIndex]);
+  };
 
   #render() {
     const btn = this.#buttons[this.#currentIndex];
@@ -180,6 +197,7 @@ class Carousel {
       { signal },
     );
     this.#root.addEventListener("keydown", this.#handleKeyDown, { signal });
+    document.addEventListener("motionchange", this.#updateMotion, { signal });
   }
 }
 

@@ -111,6 +111,10 @@
         <a class="backlink" href="./">back to projects</a>
       </section>
       <aside class="index-body">
+        <button type="button" class="bulb-toggle motion-btn" data-motion-toggle>
+          <i class="fa-solid fa-pause" aria-hidden="true"></i>
+          <span>Pause animations</span>
+        </button>
         <div class="col-full">
           <video
             controls
@@ -124,25 +128,29 @@
         </div>
         <div class="col-full">
           <img
-            src="./images/slugs/sample.gif"
+            src="./images/slugs/sample-still.webp"
+            data-animated="./images/slugs/sample.gif"
             alt="Looping sample of the game"
           />
         </div>
         <div class="col-2-3">
           <img
-            src="./images/slugs/titlescreen.gif"
+            src="./images/slugs/titlescreen-still.webp"
+            data-animated="./images/slugs/titlescreen.gif"
             alt="A Game About Slugs title screen"
           />
         </div>
         <div class="col-1-3 is-transparent">
           <img
             class="max-300px"
-            src="./images/slugs/tony_idle.gif"
+            src="./images/slugs/tony_idle-still.webp"
+            data-animated="./images/slugs/tony_idle.gif"
             alt="Slime Tony's idle sprite animation"
           />
         </div>
       </aside>
     </main>
     <script src="./scripts/theme-toggle.js"></script>
+    <script src="./scripts/motion.js"></script>
   </body>
 </html>

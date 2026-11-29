@@ -101,7 +101,8 @@
               <a href="./slugs">
                 <div class="project-thumbnail">
                   <img
-                    src="./images/thumbnails/slugs.gif"
+                    src="./images/thumbnails/slugs-still.webp"
+                    data-animated="./images/thumbnails/slugs.gif"
                     alt="A Game About Slugs thumbnail"
                   />
                 </div>
@@ -123,7 +124,8 @@
               <a href="./snails">
                 <div class="project-thumbnail">
                   <img
-                    src="./images/thumbnails/snails.gif"
+                    src="./images/thumbnails/snails-still.webp"
+                    data-animated="./images/thumbnails/snails.gif"
                     alt="A Game About Snails thumbnail"
                   />
                 </div>
@@ -142,6 +144,10 @@
             </article>
           </div>
         </div>
+        <button type="button" class="bulb-toggle motion-btn" data-motion-toggle>
+          <i class="fa-solid fa-pause" aria-hidden="true"></i>
+          <span>Pause animations</span>
+        </button>
       </section>
       <section id="illustrations">
         <h2>Illustrations</h2>
@@ -194,10 +200,18 @@
             <img
               class="thumbnail"
               loading="eager"
-              src="./images/illustrations/sal.gif"
+              src="./images/illustrations/sal-still.webp"
               alt="Sal Fisher from Sally Face; looping gif illustration"
             />
           </figure>
+          <button
+            type="button"
+            class="bulb-toggle motion-btn"
+            data-motion-toggle
+          >
+            <i class="fa-solid fa-pause" aria-hidden="true"></i>
+            <span>Pause animations</span>
+          </button>
         </section>
       </section>
     </main>
@@ -227,6 +241,7 @@
       </svg>
     </div>
     <script src="./scripts/theme-toggle.js"></script>
+    <script src="./scripts/motion.js"></script>
     <script src="./scripts/carousel.js"></script>
   </body>
 </html>
