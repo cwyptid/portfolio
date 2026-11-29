@@ -994,6 +994,7 @@
 
 /* Sprites played back to back. The one on screen is filled in. */
 .seq {
+  container: seq / inline-size;
   margin: 1.5rem 0 2rem;
 }
 
@@ -1003,38 +1004,12 @@
 }
 
 .seq-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem 1.5rem;
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: center;
+  align-items: start;
+  gap: 1rem;
   margin-top: 1.25rem;
-}
-
-.seq-steps {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 0;
-  margin: 0;
-  padding: 0;
-}
-
-.seq-steps li + li::before {
-  content: "\2192";
-  margin: 0 0.45em;
-  color: var(--text-secondary);
-}
-
-.seq-steps span {
-  display: inline-block;
-  padding: 0 0.45em;
-  border-radius: 2.5px;
-}
-
-.seq-steps .is-playing span {
-  background: var(--accent-primary);
-  color: var(--text-inverse);
 }
 
 /* Player agency charts */
@@ -1264,24 +1239,23 @@
 }
 
 /* Animation: pause first, then the numbered sprites in order */
-.process .seq-bar {
-  justify-content: center;
-  gap: 0.5rem 1rem;
+.seq-bar .theme-toggle-icon {
+  margin-top: -0.5rem;
 }
 
 .seq-track {
   list-style: none;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.6rem 0;
+  flex-direction: column;
+  gap: 0.9rem;
   margin: 0;
   padding: 0;
 }
 
 .seq-track li {
+  position: relative;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.45em;
   font-family: var(--font-display);
   font-weight: 600;
@@ -1290,11 +1264,37 @@
   color: var(--text-secondary);
 }
 
-.seq-track li + li::before {
-  content: "\2192";
-  margin: 0 0.6em;
-  font-weight: 800;
-  color: var(--accent-primary);
+.seq-track li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: calc(1.445rem + 4px);
+  bottom: calc(4px - 0.9rem);
+  left: calc(0.7225rem - 1px);
+  width: 2px;
+  border-radius: 1px;
+  background: var(--accent-primary);
+}
+
+@container seq (min-width: 50rem) {
+  .seq-bar {
+    display: flex;
+  }
+
+  .seq-track {
+    flex-direction: row;
+    gap: 0;
+  }
+
+  .seq-track li:not(:last-child)::after {
+    content: none;
+  }
+
+  .seq-track li + li::before {
+    content: "\2192";
+    margin: 0 0.5em;
+    font-weight: 800;
+    color: var(--accent-primary);
+  }
 }
 
 .step-num {
@@ -1310,6 +1310,7 @@
 }
 
 .step-name {
+  justify-self: start;
   padding: 0.05em 0.4em;
   border-radius: 2.5px;
 }
@@ -1351,18 +1352,6 @@
 }
 
 /* Animation: each sprite's name, with how long it plays underneath */
-.process .seq-bar {
-  align-items: flex-start;
-}
-
-.process .seq-track li {
-  align-items: flex-start;
-}
-
-.process .seq-track li + li::before {
-  margin: 0 0.5em;
-}
-
 .step-text {
   display: grid;
   gap: 0.15rem;
