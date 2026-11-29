@@ -2,12 +2,29 @@
   const reduceMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)",
   ).matches;
+  const storedMotion = localStorage.getItem("motion");
+  let motionPaused = storedMotion ? storedMotion === "paused" : reduceMotion;
+  const players = [];
 
-  function preload(sources) {
-    sources.forEach((src) => {
-      const img = new Image();
-      img.src = src;
-    });
+  const preloads = new Map();
+  const nearScreen = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        nearScreen.unobserve(entry.target);
+        preloads.get(entry.target).forEach((src) => {
+          const img = new Image();
+          img.src = src;
+        });
+        preloads.delete(entry.target);
+      });
+    },
+    { rootMargin: "1250px 0px" },
+  );
+
+  function preloadWhenNear(element, sources) {
+    preloads.set(element, sources);
+    nearScreen.observe(element);
   }
 
   function showPauseState(button, paused) {
@@ -19,43 +36,23 @@
     button.title = label;
   }
 
-  // One piece of art with its own pause and rain buttons
-  document.querySelectorAll("[data-sprite]").forEach((block) => {
-    const img = block.querySelector("img[data-frames]");
+  // Art that flips between frames, some with a rain button on their figure
+  document.querySelectorAll("img[data-frames]").forEach((img) => {
     const normalFrames = img.dataset.frames.split(" ");
     const rainFrames = img.dataset.framesRain
       ? img.dataset.framesRain.split(" ")
       : normalFrames;
-    const pauseButton = block.querySelector('[data-action="pause"]');
-    const rainButton = block.querySelector('[data-action="rain"]');
+    const figure = img.closest("[data-sprite]");
+    const rainButton = figure && figure.querySelector('[data-action="rain"]');
     let frame = 0;
     let rain = false;
-    let paused = reduceMotion;
     let timer = null;
 
-    preload(normalFrames.concat(rainFrames));
+    preloadWhenNear(img, normalFrames.concat(rainFrames));
 
     function draw() {
       const frames = rain ? rainFrames : normalFrames;
       img.src = frames[frame % frames.length];
-    }
-
-    function run() {
-      clearInterval(timer);
-      if (!paused && normalFrames.length > 1) {
-        timer = setInterval(() => {
-          frame += 1;
-          draw();
-        }, 1000 / 3);
-      }
-      if (pauseButton) showPauseState(pauseButton, paused);
-    }
-
-    if (pauseButton) {
-      pauseButton.addEventListener("click", () => {
-        paused = !paused;
-        run();
-      });
     }
 
     if (rainButton) {
@@ -66,7 +63,16 @@
       });
     }
 
-    run();
+    if (normalFrames.length > 1) {
+      players.push((paused) => {
+        clearInterval(timer);
+        if (paused) return;
+        timer = setInterval(() => {
+          frame += 1;
+          draw();
+        }, 1000 / 3);
+      });
+    }
   });
 
   // Sprites played back to back, with the one on screen highlighted
@@ -76,15 +82,19 @@
     const steps = Array.from(seq.querySelectorAll("[data-step]"));
     const queue = [];
     let position = 0;
-    let paused = reduceMotion;
+    let paused = true;
     let timer = null;
+
+    preloadWhenNear(
+      img,
+      steps.flatMap((step) => step.dataset.frames.split(" ")),
+    );
 
     steps.forEach((step, index) => {
       const frames = step.dataset.frames.split(" ");
       const ms = 1000 / Number(step.dataset.fps);
       const loops = Number(step.dataset.loops || 1);
       const duration = Number(step.dataset.duration || 0);
-      preload(frames);
       if (duration) {
         let remaining = duration;
         for (let n = 0; remaining > 0; n += 1) {
@@ -117,18 +127,49 @@
       }, queue[position].ms);
     }
 
+    function setPaused(value) {
+      paused = value;
+      if (pauseButton) showPauseState(pauseButton, paused);
+      next();
+    }
+
     if (pauseButton) {
-      showPauseState(pauseButton, paused);
-      pauseButton.addEventListener("click", () => {
-        paused = !paused;
-        showPauseState(pauseButton, paused);
-        next();
-      });
+      pauseButton.addEventListener("click", () => setPaused(!paused));
     }
 
     show();
-    next();
+    players.push(setPaused);
   });
+
+  document.querySelectorAll("main video").forEach((video) => {
+    players.push((paused) => {
+      if (paused) video.pause();
+      else video.play().catch(() => {});
+    });
+  });
+
+  const motionToggle = document.querySelector(".motion-toggle");
+
+  function applyMotion() {
+    players.forEach((setPaused) => setPaused(motionPaused));
+    if (!motionToggle) return;
+    const label = motionPaused ? "Play animations" : "Pause animations";
+    const icon = motionToggle.querySelector("i");
+    icon.classList.toggle("fa-pause", !motionPaused);
+    icon.classList.toggle("fa-play", motionPaused);
+    motionToggle.querySelector("span").textContent = label;
+    motionToggle.title = label;
+  }
+
+  if (motionToggle) {
+    motionToggle.addEventListener("click", () => {
+      motionPaused = !motionPaused;
+      localStorage.setItem("motion", motionPaused ? "paused" : "playing");
+      applyMotion();
+    });
+  }
+
+  applyMotion();
 
   const tocToggle = document.querySelector(".toc-toggle");
   if (tocToggle) {
