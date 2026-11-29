@@ -11,6 +11,22 @@ h2 {
   margin: 0 0 2rem;
 }
 
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 2rem;
+
+  h2 {
+    margin: 0;
+  }
+
+  .motion-btn {
+    margin: 0 -0.5rem 0 auto;
+  }
+}
+
 footer {
   padding-block: var(--space-section) clamp(2.5rem, 2rem + 2vw, 4rem);
   margin-bottom: 0;
