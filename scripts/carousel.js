@@ -1,50 +1,61 @@
 const wrap = (i, l) => ((i % l) + l) % l;
 const sourceFor = (image) =>
-  image.still && document.documentElement.dataset.motion === "paused"
+  image.still &&
+  (document.documentElement.dataset.motion === "paused" ||
+    document.readyState !== "complete")
     ? image.still
     : image.src;
 const IMAGES = [
   {
-    src: "./images/illustrations/sal.gif",
+    src: "./images/illustrations/sal.webp",
+    thumb: "./images/illustrations/sal-thumb.webp",
     still: "./images/illustrations/sal-still.webp",
     alt: "Sal Fisher from Sally Face; looping gif illustration",
   },
   {
     src: "./images/illustrations/sneak.png",
+    thumb: "./images/illustrations/sneak-thumb.webp",
     alt: "Cute toast bear illustration",
   },
   {
-    src: "./images/illustrations/mushguy.gif",
+    src: "./images/illustrations/mushguy.webp",
+    thumb: "./images/illustrations/mushguy-thumb.webp",
     still: "./images/illustrations/mushguy-still.webp",
     alt: "A cute mushroom guy who lifts his head to reveal an uglier mushroom guy underneath; looping illustration",
   },
   {
-    src: "./images/illustrations/friend.gif",
+    src: "./images/illustrations/friend.webp",
+    thumb: "./images/illustrations/friend-thumb.webp",
     still: "./images/illustrations/friend-still.webp",
     alt: "Black blood oozing out to reveal a yellow-eyed creature with a white grin; looping illustration",
   },
   {
     src: "./images/illustrations/tamas.png",
+    thumb: "./images/illustrations/tamas-thumb.webp",
     alt: "Kuchipatchi and Mametchi Tamagotchi illustrations",
   },
   {
-    src: "./images/illustrations/prince.gif",
+    src: "./images/illustrations/prince.webp",
+    thumb: "./images/illustrations/prince-thumb.webp",
     still: "./images/illustrations/prince-still.webp",
     alt: "Ralsei from Deltarune; looping gif illustration",
     natural: true,
   },
   {
-    src: "./images/illustrations/pupy.gif",
+    src: "./images/illustrations/pupy.webp",
+    thumb: "./images/illustrations/pupy-thumb.webp",
     still: "./images/illustrations/pupy-still.webp",
     alt: "Weird puppy from space with several legs; looping gif illustration",
     natural: true,
   },
   {
     src: "./images/illustrations/snooby.png",
+    thumb: "./images/illustrations/snooby-thumb.webp",
     alt: "Snoopy from Peanuts illustration",
   },
   {
     src: "./images/illustrations/finn.png",
+    thumb: "./images/illustrations/finn-thumb.webp",
     alt: "Finn the Human from Adventure Time illustration",
   },
 ];
@@ -53,7 +64,6 @@ class Carousel {
   #root;
   #track;
   #buttons = [];
-  #thumbnails = [];
   #images = [];
   #indexMap = new WeakMap();
   #prev;
@@ -98,11 +108,10 @@ class Carousel {
       btn.setAttribute("aria-pressed", "false");
       const thumbnail = Object.assign(new Image(), {
         loading: "lazy",
-        src: sourceFor(image),
+        src: image.thumb,
         alt: image.alt,
         className: "thumbnail",
       });
-      this.#thumbnails.push(thumbnail);
       btn.append(thumbnail);
 
       li.append(btn);
@@ -132,17 +141,19 @@ class Carousel {
     this.#displayImg.src = sourceFor(image);
     this.#displayImg.alt = image.alt;
     this.#displayImg.classList.toggle("is-natural", !!image.natural);
+    this.#preloadNext();
+  }
 
+  #preloadNext() {
+    if (document.readyState !== "complete") return;
     const next =
       this.#images[wrap(this.#currentIndex + 1, this.#images.length)];
     if (next) new Image().src = sourceFor(next);
   }
 
   #updateMotion = () => {
-    this.#thumbnails.forEach((thumbnail, i) => {
-      thumbnail.src = sourceFor(this.#images[i]);
-    });
     this.#displayImg.src = sourceFor(this.#images[this.#currentIndex]);
+    this.#preloadNext();
   };
 
   #render() {
@@ -198,6 +209,7 @@ class Carousel {
     );
     this.#root.addEventListener("keydown", this.#handleKeyDown, { signal });
     document.addEventListener("motionchange", this.#updateMotion, { signal });
+    window.addEventListener("load", this.#updateMotion, { signal });
   }
 }
 

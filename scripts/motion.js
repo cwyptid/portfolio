@@ -12,12 +12,16 @@
     img.dataset.still = img.getAttribute("src");
   });
 
+  function swapImages() {
+    const animate = !paused && document.readyState === "complete";
+    gifs.forEach((img) => {
+      img.src = animate ? img.dataset.animated : img.dataset.still;
+    });
+  }
+
   function apply() {
     document.documentElement.dataset.motion = paused ? "paused" : "playing";
-
-    gifs.forEach((img) => {
-      img.src = paused ? img.dataset.still : img.dataset.animated;
-    });
+    swapImages();
 
     const label = `${paused ? "Play" : "Pause"} animations`;
     toggles.forEach((button) => {
@@ -43,4 +47,7 @@
   });
 
   apply();
+  window.addEventListener("load", () => {
+    if (!paused) swapImages();
+  });
 })();
